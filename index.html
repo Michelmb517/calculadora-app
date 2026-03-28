@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora Universal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        input, button {
+            font-size: 18px;
+            padding: 10px;
+            margin: 5px;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Calculadora Universal 🧮</h1>
+    <input id="expressao" type="text" placeholder="Digite a expressão">
+    <br>
+    <button onclick="calcular()">Calcular</button>
+    <div id="resultado"></div>
+
+    <script>
+        function calcular() {
+            let exp = document.getElementById("expressao").value;
+            try {
+                // Eval calcula qualquer expressão matemática válida
+                let res = eval(exp);
+                document.getElementById("resultado").innerText = "Resultado: " + res;
+            } catch(e) {
+                document.getElementById("resultado").innerText = "Erro na expressão!";
+            }
+        }
+    </script>
+</body>
+</html>
